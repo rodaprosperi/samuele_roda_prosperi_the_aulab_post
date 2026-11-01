@@ -4,9 +4,18 @@ namespace App\Http\Controllers;
 
 use App\Models\Article;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
 
-class ArticleController extends Controller
+class ArticleController extends Controller implements HasMiddleware
 {
+    public static function middleware(): array
+    {
+        return [
+            new Middleware('auth', except: ['index', 'show']),
+        ];
+    }
     /**
      * Display a listing of the resource.
      */
@@ -28,7 +37,28 @@ class ArticleController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+        'title' => 'required',
+        'subtitle' => 'required',
+        'body' => 'required',
+        'image' => 'nullable|image',
+        'category_id' => 'required',
+    ]);
+
+    $article = new Article();
+    $article->title = $request->title;
+    $article->subtitle = $request->subtitle;
+    $article->body = $request->body;
+    $article->category_id = $request->category_id;
+    $article->user_id = Auth::user()->id;
+
+    if ($request->hasFile('image')) {
+        $article->image = $request->file('image')->store('images', 'public');
+    }
+
+    $article->save();
+
+    return redirect()->route('homepage')->with('success', 'Articolo creato con successo!');
     }
 
     /**

@@ -20,19 +20,24 @@
                         </li>
                     @endguest
                     @auth
-                        <li class="nav-item">
-                            <span class="nav-link">{{ Auth::user()->name }}</span>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#"
-                               onclick="event.preventDefault(); document.querySelector('#form-logout').submit();">
-                                Logout
-                            </a>
-                            <form id="form-logout" action="{{ route('logout') }}" method="POST" class="d-none">
-                                @csrf
-                            </form>
-                        </li>
-                    @endauth
+                         <li class="nav-item">
+                             <a class="nav-link" href="{{ route('article.create') }}">Crea Articolo</a>
+                         </li>
+                         <li class="nav-item">
+                             <span class="nav-link">{{ Auth::user()->name }}</span>
+                         </li>
+                         <li class="nav-item">
+                             <a class="nav-link" href="#"
+                                onclick="event.preventDefault(); document.querySelector('#form-logout').submit();">
+                                 Logout
+                             </a>
+                             <form id="form-logout" action="{{ route('logout') }}" method="POST" class="d-none">
+                                 @csrf
+                             </form>
+                         </li>
+                     @endauth
+                         </li>
+
                 </ul>
             </div>
         </div>
