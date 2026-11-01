@@ -1,15 +1,40 @@
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-    <div class="container">
-        <a class="navbar-brand" href="{{ route('homepage') }}">The Aulab Post</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+<nav class="navbar lg:navbar-expand bg-dark" data-bs-theme="dark">
+    <div class="container-fluid">
+        <a class="navbar-brand text-white" href="{{ route('homepage') }}">The Aulab Post</a>
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="drawer" data-bs-target="#navbarDrawer">
             <span class="navbar-toggler-icon"></span>
         </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav ms-auto">
-                <li class="nav-item">
-                    <a class="nav-link" href="{{ route('homepage') }}">Home</a>
-                </li>
-            </ul>
+        <div class="drawer" id="navbarDrawer">
+            <div class="drawer-header">
+                <button type="button" class="btn-close" data-bs-dismiss="drawer"></button>
+            </div>
+            <div class="drawer-body">
+                <ul class="navbar-nav ms-auto">
+                    @guest
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ route('register') }}">Registrati</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ route('login') }}">Login</a>
+                        </li>
+                    @endguest
+                    @auth
+                        <li class="nav-item">
+                            <span class="nav-link">{{ Auth::user()->name }}</span>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#"
+                               onclick="event.preventDefault(); document.querySelector('#form-logout').submit();">
+                                Logout
+                            </a>
+                            <form id="form-logout" action="{{ route('logout') }}" method="POST" class="d-none">
+                                @csrf
+                            </form>
+                        </li>
+                    @endauth
+                </ul>
+            </div>
         </div>
     </div>
 </nav>
