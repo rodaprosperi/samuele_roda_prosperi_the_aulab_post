@@ -11,6 +11,9 @@
             </div>
             <div class="drawer-body">
                 <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ route('article.index') }}">Articoli</a>
+                    </li>
                     @guest
                         <li class="nav-item">
                             <a class="nav-link" href="{{ route('register') }}">Registrati</a>
@@ -20,24 +23,22 @@
                         </li>
                     @endguest
                     @auth
-                         <li class="nav-item">
-                             <a class="nav-link" href="{{ route('article.create') }}">Crea Articolo</a>
-                         </li>
-                         <li class="nav-item">
-                             <span class="nav-link">{{ Auth::user()->name }}</span>
-                         </li>
-                         <li class="nav-item">
-                             <a class="nav-link" href="#"
-                                onclick="event.preventDefault(); document.querySelector('#form-logout').submit();">
-                                 Logout
-                             </a>
-                             <form id="form-logout" action="{{ route('logout') }}" method="POST" class="d-none">
-                                 @csrf
-                             </form>
-                         </li>
-                     @endauth
-                         </li>
-
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ route('article.create') }}">Crea Articolo</a>
+                        </li>
+                        <li class="nav-item">
+                            <span class="nav-link">{{ Auth::user()->name }}</span>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#"
+                               onclick="event.preventDefault(); document.querySelector('#form-logout').submit();">
+                                Logout
+                            </a>
+                            <form id="form-logout" action="{{ route('logout') }}" method="POST" class="d-none">
+                                @csrf
+                            </form>
+                        </li>
+                    @endauth
                 </ul>
             </div>
         </div>
