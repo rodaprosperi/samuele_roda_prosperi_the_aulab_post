@@ -4,3 +4,28 @@ body {
     background-color: #ffffff;
     color: #000000;
 }
+
+input,
+textarea,
+select {
+    background-color: #fff !important;
+    color: #000 !important;
+    border-color: #ccc !important;
+}
+
+label,
+.form-label,
+.form-text,
+small {
+    color: #333 !important;
+}
+
+.card {
+    background-color: #fff !important;
+    color: #000 !important;
+}
+
+.card-title,
+.card-text {
+    color: #000 !important;
+}
