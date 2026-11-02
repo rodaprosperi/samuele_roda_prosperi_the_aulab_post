@@ -11,3 +11,5 @@ Route::get('/articles', [ArticleController::class, 'index'])->name('article.inde
 Route::get('/article/{article}', [ArticleController::class, 'show'])->name('article.show');
 Route::get('/articles/category/{category}', [ArticleController::class, 'byCategory'])->name('article.by-category');
 Route::get('/articles/user/{user}', [ArticleController::class, 'byUser'])->name('article.by-user');
+Route::get('/careers', [PublicController::class, 'careers'])->name('careers');
+Route::post('/careers', [PublicController::class, 'careersSubmit'])->name('careers.submit');
