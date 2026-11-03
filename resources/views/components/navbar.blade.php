@@ -26,6 +26,11 @@
                         <li class="nav-item">
                             <a class="nav-link" href="{{ route('article.create') }}">Crea Articolo</a>
                         </li>
+                        @if(Auth::user()->is_admin)       ← AGGIUNGI QUI
+                                 <li class="nav-item">
+                                    <a class="nav-link" href="{{ route('admin.dashboard') }}">Dashboard Admin</a>
+                                </li>
+                        @endif
                         <li class="nav-item">
                             <span class="nav-link">{{ Auth::user()->name }}</span>
                         </li>
