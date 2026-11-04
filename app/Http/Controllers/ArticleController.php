@@ -23,7 +23,7 @@ class ArticleController extends Controller implements HasMiddleware
      */
     public function index()
     {
-        $articles = Article::orderBy('created_at', 'desc')->get();
+        $articles = Article::where('is_accepted', true)->orderBy('created_at', 'desc')->get();
         return view('articles.index', compact('articles'));
     }
 
@@ -98,13 +98,13 @@ class ArticleController extends Controller implements HasMiddleware
 
     public function byCategory(Category $category)
 {
-    $articles = $category->articles()->orderBy('created_at', 'desc')->get();
+   $articles = Article::where('is_accepted', true)->where('category_id', $category->id)->orderBy('created_at', 'desc')->get();
     return view('articles.by-category', compact('articles', 'category'));
 }
 
 public function byUser(User $user)
 {
-    $articles = $user->articles()->orderBy('created_at', 'desc')->get();
+    $articles = Article::where('is_accepted', true)->where('user_id', $user->id)->orderBy('created_at', 'desc')->get();
     return view('articles.by-user', compact('articles', 'user'));
 }
 }

@@ -14,5 +14,13 @@
         </p>
         <hr>
         <p>{{ $article->body }}</p>
+        @auth
+    @if(Auth::user()->is_revisor)
+        <div class="mt-4">
+            <a href="{{ route('revisor.accept', $article) }}" class="btn btn-success">Accetta</a>
+            <a href="{{ route('revisor.reject', $article) }}" class="btn btn-danger">Rifiuta</a>
+        </div>
+    @endif
+@endauth
     </div>
 </x-layout>
