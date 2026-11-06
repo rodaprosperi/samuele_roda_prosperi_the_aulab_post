@@ -35,4 +35,6 @@ class AdminController extends Controller
         $user->save();
         return redirect()->route('admin.dashboard')->with('success', 'Utente promosso a Writer!');
     }
+
+
 }

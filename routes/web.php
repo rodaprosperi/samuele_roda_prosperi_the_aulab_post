@@ -15,6 +15,8 @@ Route::get('/articles/category/{category}', [ArticleController::class, 'byCatego
 Route::get('/articles/user/{user}', [ArticleController::class, 'byUser'])->name('article.by-user');
 Route::get('/careers', [PublicController::class, 'careers'])->name('careers');
 Route::post('/careers', [PublicController::class, 'careersSubmit'])->name('careers.submit');
+Route::get('/search',[ArticleController::class,'search'])->name('article.search');
+
 Route::middleware(('admin'))->group(function () {
    Route::get('admin/dashboard', [AdminController::class, 'dashboard'])->name('admin.dashboard');
    Route::get('/admin/accept-admin/{user}', [AdminController::class, 'acceptAdmin'])->name('admin.accept-admin');
@@ -31,3 +33,5 @@ Route::middleware('writer')->group(function () {
     Route::get('/article/create', [ArticleController::class, 'create'])->name('article.create');
     Route::post('/article', [ArticleController::class, 'store'])->name('article.store');
 });
+
+

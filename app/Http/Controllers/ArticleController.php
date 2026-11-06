@@ -107,4 +107,17 @@ public function byUser(User $user)
     $articles = Article::where('is_accepted', true)->where('user_id', $user->id)->orderBy('created_at', 'desc')->get();
     return view('articles.by-user', compact('articles', 'user'));
 }
+ public function search(Request $request)
+    {
+        $query = $request->input('query');
+
+        $articles = Article::search($query)
+            ->query(fn($builder) => $builder
+                ->where('is_accepted', true)
+                ->orderBy('created_at', 'desc')
+        )
+        ->get();
+
+        return view('articles.search-index', compact('articles', 'query'));
+        }
 }

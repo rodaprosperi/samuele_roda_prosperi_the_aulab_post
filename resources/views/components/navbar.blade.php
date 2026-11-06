@@ -11,6 +11,11 @@
             </div>
             <div class="drawer-body">
                 <ul class="navbar-nav ms-auto">
+                    <form class="d-flex mb-2" action="{{ route('article.search') }}" method="GET">
+                         <input class="form-control me-2" type="search" name="query"
+                             placeholder="Cerca articoli..." value="{{ request('query') }}">
+                        <button class="btn btn-outline-light" type="submit">Cerca</button>
+                    </form>
                     <li class="nav-item">
                         <a class="nav-link" href="{{ route('article.index') }}">Articoli</a>
                     </li>
