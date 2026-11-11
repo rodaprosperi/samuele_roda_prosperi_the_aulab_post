@@ -9,7 +9,7 @@ use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
 use App\Models\Category;
 use App\Models\User;
-
+use App\Models\Tag;
 class ArticleController extends Controller implements HasMiddleware
 {
     public static function middleware(): array
@@ -46,6 +46,7 @@ class ArticleController extends Controller implements HasMiddleware
         'body' => 'required',
         'image' => 'nullable|image',
         'category_id' => 'required',
+        'tags' => 'nullable|string'
     ]);
 
     $article = new Article();
@@ -60,6 +61,17 @@ class ArticleController extends Controller implements HasMiddleware
     }
 
     $article->save();
+
+    if ($request ->filled('tags')){
+        $tagName= explode(',', $request->input('tags'));
+        $tagIds = [];
+        foreach ($tagName as $name) {
+            $tagName = strtolower(trim($name));
+            $tag = Tag::firstOrCreate(['name' => $tagName]);
+            $tagIds[] = $tag->id;
+        }
+        $article->tags()->attach($tagIds);
+    }
 
     return redirect()->route('homepage')->with('success', 'Articolo creato con successo!');
     }

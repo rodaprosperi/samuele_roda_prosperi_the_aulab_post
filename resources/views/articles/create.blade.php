@@ -32,6 +32,10 @@
                 <textarea name="body" class="form-control" rows="6">{{ old('body') }}</textarea>
                 @error('body') <span class="text-danger">{{ $message }}</span> @enderror
             </div>
+            <div class="mb-3">
+                <label for="tags" class="form-label">Tags</label>
+                 <input type="text" class="form-control" id="tags" name="tags" placeholder="Separati da virgola: sport, tech, arte">
+            </div>
             <button type="submit" class="btn btn-primary">Pubblica</button>
         </form>
     </div>
