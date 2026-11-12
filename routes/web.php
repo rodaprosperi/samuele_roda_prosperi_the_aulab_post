@@ -6,6 +6,10 @@ use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\RevisorController;
 
+Route::middleware('writer')->group(function () {
+    Route::get('/article/create', [ArticleController::class, 'create'])->name('article.create');
+    Route::post('/article', [ArticleController::class, 'store'])->name('article.store');
+});
 Route::get('/', [PublicController::class, 'homepage'])->name('homepage');
 // Route::get('/article/create', [ArticleController::class, 'create'])->name('article.create');
 // Route::post('/article', [ArticleController::class, 'store'])->name('article.store');
@@ -29,9 +33,6 @@ Route::middleware('revisor')->group(function () {
     Route::get('/revisor/reject/{article}', [RevisorController::class, 'reject'])->name('revisor.reject');
     Route::get('/revisor/reset/{article}', [RevisorController::class, 'reset'])->name('revisor.reset');
 });
-Route::middleware('writer')->group(function () {
-    Route::get('/article/create', [ArticleController::class, 'create'])->name('article.create');
-    Route::post('/article', [ArticleController::class, 'store'])->name('article.store');
-});
+
 
 

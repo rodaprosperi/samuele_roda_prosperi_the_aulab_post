@@ -15,6 +15,7 @@ class Article extends Model
     public function toSearchableArray(): array
     {
         return [
+            'id' => $this->id,
             'title'    => $this->title,
             'subtitle' => $this->subtitle,
             'body'     => $this->body,
