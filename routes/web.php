@@ -26,6 +26,11 @@ Route::middleware(('admin'))->group(function () {
    Route::get('/admin/accept-admin/{user}', [AdminController::class, 'acceptAdmin'])->name('admin.accept-admin');
    Route::get('/admin/accept-revisor/{user}', [AdminController::class, 'acceptRevisor'])->name('admin.accept-revisor');
    Route::get('/admin/accept-writer/{user}', [AdminController::class, 'acceptWriter'])->name('admin.accept-writer');
+   Route::put('/admin/edit/tag/{tag}', [AdminController::class, 'updateTag'])->name('admin.tag.update');
+   Route::delete('/admin/delete/tag/{tag}', [AdminController::class, 'destroyTag'])->name('admin.tag.destroy');
+   Route::put('/admin/edit/category/{category}', [AdminController::class, 'updateCategory'])->name('admin.category.update');
+   Route::delete('/admin/delete/category/{category}', [AdminController::class, 'destroyCategory'])->name('admin.category.destroy');
+   Route::post('/admin/category/store', [AdminController::class, 'storeCategory'])->name('admin.category.store');
 });
 Route::middleware('revisor')->group(function () {
     Route::get('/revisor/dashboard', [RevisorController::class, 'dashboard'])->name('revisor.dashboard');

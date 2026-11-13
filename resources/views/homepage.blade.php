@@ -19,9 +19,18 @@
                             <h5 class="card-title">{{ $article->title }}</h5>
                             <p class="card-text">{{ $article->subtitle }}</p>
                             <p class="card-text">
-                                <small>
-                                    Categoria: <a href="{{ route('article.by-category', $article->category) }}">{{ $article->category->name }}</a>
-                                </small>
+                                @if($article->category)
+                                    <small><a href="{{ route('article.by-category', $article->category) }}" class="text-capitalize">
+                                    {{ $article->category->name }}
+                                    </a></small>
+                                    @else
+                                    <small class="text-muted fst-italic">Nessuna categoria</small>
+                                @endif
+                            </p>
+                            <p class="card-text small fst-italic text-capitalize">
+                                     @foreach($article->tags as $tag)
+                                      #{{ $tag->name }}
+                                    @endforeach
                             </p>
                             <p class="card-text">
                                 <small>
