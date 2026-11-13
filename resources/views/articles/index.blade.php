@@ -1,12 +1,12 @@
 <x-layout>
     <div class="container mt-5">
         <h2 class="mb-4">Tutti gli articoli</h2>
-        <div class="row">
+        <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: center;">
             @foreach($articles as $article)
-            <div class="col-md-3 mb-4">
+            <div style="width: 280px;">
                 <div class="card h-100">
                     @if($article->image)
-                        <img src="{{ Storage::url($article->image) }}" class="card-img-top" alt="{{ $article->title }}">
+                        <img src="{{ Storage::url($article->image) }}" class="card-img-top" style="height: 200px; object-fit: cover;" alt="{{ $article->title }}">
                     @endif
                     <div class="card-body">
                         <h5 class="card-title">{{ $article->title }}</h5>
