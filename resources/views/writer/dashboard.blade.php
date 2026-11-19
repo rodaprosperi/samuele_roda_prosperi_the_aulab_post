@@ -6,6 +6,10 @@
             <div class="alert alert-success">{{ session('success') }}</div>
         @endif
 
+        @if(session('error'))
+            <div class="alert alert-danger">{{ session('error') }}</div>
+        @endif
+
         <h4 class="mt-4">Articoli in revisione</h4>
         <x-writer-articles-table :articles="$toReview" />
 

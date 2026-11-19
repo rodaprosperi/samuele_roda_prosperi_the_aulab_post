@@ -10,6 +10,8 @@ use Illuminate\Routing\Controllers\Middleware;
 use App\Models\Category;
 use App\Models\User;
 use App\Models\Tag;
+use Illuminate\Support\Facades\Storage;
+
 class ArticleController extends Controller implements HasMiddleware
 {
     public static function middleware(): array
@@ -89,7 +91,13 @@ class ArticleController extends Controller implements HasMiddleware
      */
     public function edit(Article $article)
     {
-        //
+        if (Auth::id() !== $article->user_id) {
+            return redirect()->route('writer.dashboard')->with('error', 'Non puoi modificare questo articolo.');
+        }
+
+        $categories = Category::all();
+
+        return view('articles.edit', compact('article', 'categories'));
     }
 
     /**
@@ -97,7 +105,45 @@ class ArticleController extends Controller implements HasMiddleware
      */
     public function update(Request $request, Article $article)
     {
-        //
+        if (Auth::id() !== $article->user_id) {
+            return redirect()->route('writer.dashboard')->with('error', 'Non puoi modificare questo articolo.');
+        }
+
+        $request->validate([
+            'title' => 'required|min:5|unique:articles,title,' . $article->id,
+            'subtitle' => 'required|min:5',
+            'body' => 'required|min:5',
+            'image' => 'nullable|image',
+            'category_id' => 'nullable|exists:categories,id',
+            'tags' => 'nullable|string',
+        ]);
+
+        if ($request->hasFile('image')) {
+            if ($article->image) {
+                Storage::disk('public')->delete($article->image);
+            }
+            $article->image = $request->file('image')->store('images', 'public');
+        }
+
+        $article->title = $request->title;
+        $article->subtitle = $request->subtitle;
+        $article->body = $request->body;
+        $article->category_id = $request->category_id;
+        $article->is_accepted = null; // torna in revisione
+        $article->save();
+
+        $tagIds = [];
+        if ($request->filled('tags')) {
+            foreach (explode(',', $request->tags) as $tagName) {
+                $tagName = strtolower(trim($tagName));
+                if ($tagName !== '') {
+                    $tagIds[] = Tag::updateOrCreate(['name' => $tagName])->id;
+                }
+            }
+        }
+        $article->tags()->sync($tagIds);
+
+        return redirect()->route('writer.dashboard')->with('success', 'Articolo modificato: è tornato in revisione.');
     }
 
     /**
@@ -105,7 +151,19 @@ class ArticleController extends Controller implements HasMiddleware
      */
     public function destroy(Article $article)
     {
-        //
+        if (Auth::id() !== $article->user_id) {
+            return redirect()->route('writer.dashboard')->with('error', 'Non puoi eliminare questo articolo.');
+        }
+
+        $article->tags()->detach();
+
+        if ($article->image) {
+            Storage::disk('public')->delete($article->image);
+        }
+
+        $article->delete();
+
+        return redirect()->route('writer.dashboard')->with('success', 'Articolo eliminato.');
     }
 
     public function byCategory(Category $category)
