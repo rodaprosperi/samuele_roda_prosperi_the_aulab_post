@@ -45,7 +45,7 @@ class PublicController implements HasMiddleware
         $message = $request->message;
         $data = compact('user', 'role', 'message');
 
-        Mail::to('admin@aulabpost.it')->send(new CareerRequestMail($data));
+        //Mail::to('admin@aulabpost.it')->send(new CareerRequestMail($data));
 
         switch ($role) {
             case 'admin':

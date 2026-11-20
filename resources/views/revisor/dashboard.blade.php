@@ -3,7 +3,7 @@
         <h2 class="mb-4">Dashboard Revisore</h2>
 
         @if(session('success'))
-            <div class="alert alert-success">{{ session('success') }}</div>
+            <div class="alert alert-success text-dark">{{ session('success') }}</div>
         @endif
 
         <x-articles-table :articles="$toReview" title="Da revisionare" />

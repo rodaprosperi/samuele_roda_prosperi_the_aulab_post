@@ -53,6 +53,7 @@ class ArticleController extends Controller implements HasMiddleware
     ]);
 
     $article = new Article();
+    $article->is_accepted = null;
     $article->title = $request->title;
     $article->subtitle = $request->subtitle;
     $article->body = $request->body;

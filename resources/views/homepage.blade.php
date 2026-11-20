@@ -1,7 +1,7 @@
 <x-layout>
     @if(session('success'))
         <div class="container mt-3">
-            <div class="alert alert-success">{{ session('success') }}</div>
+            <div class="alert alert-success text-dark">{{ session('success') }}</div>
         </div>
     @endif
 

@@ -3,7 +3,7 @@
         <h2 class="mb-4">Dashboard Admin</h2>
 
         @if(session('success'))
-            <div class="alert alert-success">{{ session('success') }}</div>
+            <div class="alert alert-success text-dark">{{ session('success') }}</div>
         @endif
 
         <x-requeststable :roleRequests="$adminRequests" role="admin" />
