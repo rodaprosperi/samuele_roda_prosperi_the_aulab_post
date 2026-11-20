@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Laravel\Scout\Searchable;
 
- #[Fillable(['title', 'subtitle', 'body', 'image', 'is_accepted', 'category_id', 'user_id'])]
+ #[Fillable(['title', 'subtitle', 'body', 'image', 'slug', 'is_accepted', 'category_id', 'user_id'])]
 
 class Article extends Model
 {
@@ -23,6 +23,16 @@ class Article extends Model
         ];
     }
 
+    public function getRouteKeyName(): string
+    {
+        return 'slug';
+    }
+
+    public function readDuration(): int
+    {
+        return max(1, intval(round(str_word_count($this->body) / 200)));
+    }
+    
     public function category()
     {
         return $this->belongsTo(Category::class);

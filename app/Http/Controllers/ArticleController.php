@@ -11,6 +11,7 @@ use App\Models\Category;
 use App\Models\User;
 use App\Models\Tag;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class ArticleController extends Controller implements HasMiddleware
 {
@@ -56,6 +57,7 @@ class ArticleController extends Controller implements HasMiddleware
     $article->subtitle = $request->subtitle;
     $article->body = $request->body;
     $article->category_id = $request->category_id;
+    $article->slug = Str::slug($request->title);
     $article->user_id = Auth::user()->id;
 
     if ($request->hasFile('image')) {
@@ -126,6 +128,7 @@ class ArticleController extends Controller implements HasMiddleware
         }
 
         $article->title = $request->title;
+        $article->slug = Str::slug($request->title);
         $article->subtitle = $request->subtitle;
         $article->body = $request->body;
         $article->category_id = $request->category_id;
