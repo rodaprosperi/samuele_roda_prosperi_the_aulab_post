@@ -19,6 +19,9 @@
                     <li class="nav-item">
                         <a class="nav-link" href="{{ route('article.index') }}">Articoli</a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ route('careers') }}">Lavora con noi</a>
+                    </li>
                     @guest
                         <li class="nav-item">
                             <a class="nav-link" href="{{ route('register') }}">Registrati</a>
@@ -30,9 +33,6 @@
                     @auth
                         <li class="nav-item">
                             <a class="nav-link" href="{{ route('article.create') }}">Crea Articolo</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="{{ route('careers') }}">Lavora con noi</a>
                         </li>
                         @if(Auth::user()->is_admin)
                             <li class="nav-item">
@@ -47,7 +47,7 @@
                         @if(Auth::user()->is_writer)
                             <li class="nav-item">
                                 <a class="nav-link" href="{{ route('writer.dashboard') }}">Dashboard Writer</a>
-                             </li>
+                            </li>
                         @endif
                         <li class="nav-item">
                             <span class="nav-link">{{ Auth::user()->name }}</span>

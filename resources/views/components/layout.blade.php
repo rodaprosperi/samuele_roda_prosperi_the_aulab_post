@@ -8,6 +8,9 @@
         'resources/css/app.css',
         'resources/js/app.js',
     ])
+    <style>
+        .alert { color: #fff !important; }
+    </style>
 </head>
 <body>
     <x-navbar />
